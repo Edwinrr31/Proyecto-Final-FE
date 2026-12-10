@@ -1,0 +1,6 @@
+SW1 — Acceso académico
+
+Configuré el acceso de las redes académicas mediante VLAN 300 y 500. El diseño asigna Fa0/6 y Fa0/20 a VLAN 300, Fa0/9 y Fa0/17 a VLAN 500. Gi0/1 enlaza con R1 mediante trunk con nativa 999. Fa0/23-24 forman LACP grupo 1 hacia SW2.
+
+Comprobaciones: show vlan brief; show interfaces trunk; show etherchannel summary; show spanning-tree.
+Referencia de diseño, no exportación final.

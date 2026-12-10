@@ -1,0 +1,5 @@
+R2 — Router activo HSRP
+
+Enlace hacia R3: 50.79.75.106/30. Subinterfaces previstas sobre Gi0/1: VLAN 300 50.79.64.3/21, VLAN 500 50.79.75.35/27, VLAN 999 nativa 50.79.75.115/28. HSRP v2 con VIP 50.79.64.1, 50.79.75.33 y 50.79.75.113; prioridad 110 y preempt. Helper y ruta por defecto hacia 50.79.75.105.
+
+Verificar interfaz física habilitada, subinterfaz nativa, show standby brief y conectividad. Referencia de diseño; revisar correcciones finales en el PKA.

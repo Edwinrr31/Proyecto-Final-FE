@@ -1,0 +1,6 @@
+SW2 — Acceso académico y raíz STP
+
+El objetivo es mantener SW2 como raíz para VLAN 300,500,999. Fa0/5,6,20 corresponden a VLAN 300 y Fa0/9,17 a VLAN 500. Gi0/1 debe operar como trunk hacia R2, nativa 999. Fa0/23-24 integran Po1 mediante LACP.
+
+Comandos de referencia: spanning-tree vlan 300,500,999 root primary; show interfaces trunk; show etherchannel summary.
+En la revisión previa se detectó un problema en Gi0/1; contrastar su estado final con el PKA.

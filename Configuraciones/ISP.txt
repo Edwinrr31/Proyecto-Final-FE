@@ -1,0 +1,5 @@
+ISP — Salida simulada
+
+Enlace hacia R3: 209.165.200.226/29. Segmento externo simulado: 8.8.8.1/24, servidor 8.8.8.8. Ruta de retorno prevista: ip route 50.79.64.0 255.255.240.0 209.165.200.225.
+
+Comprobar show ip route y ping desde las redes internas. Direcciones utilizadas únicamente en el laboratorio.

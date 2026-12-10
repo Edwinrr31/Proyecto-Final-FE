@@ -1,0 +1,3 @@
+Academico — Cliente cableado
+
+Configurar DHCP en Desktop/IP Configuration. Red prevista VLAN 500, 50.79.75.32/27, gateway virtual 50.79.75.33. Verificar ipconfig y ping al gateway. En la revisión previa hubo problemas de DHCP; comprobar estado final en PKA.

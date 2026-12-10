@@ -1,0 +1,3 @@
+AP-LOBBY
+
+Conexión prevista a SW4 Fa0/3 en VLAN 6. Obtiene dirección mediante DHCP y se registra en el WLC. Debe anunciar Campus y Corporativos mediante su grupo de AP. Verificar dirección, registro y SSID visibles. Parámetros finales en el PKA.

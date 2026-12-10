@@ -1,0 +1,5 @@
+R1 — Router-on-a-stick y respaldo HSRP
+
+Enlace hacia R3: 50.79.75.102/30. Subinterfaces previstas sobre Gi0/0: VLAN 300 50.79.64.2/21, VLAN 500 50.79.75.34/27, VLAN 999 nativa 50.79.75.114/28. HSRP v2 con VIP 50.79.64.1, 50.79.75.33 y 50.79.75.113 respectivamente, prioridad 100. Helper y ruta por defecto hacia 50.79.75.101.
+
+Verificar show standby brief, show ip interface brief y show ip route. La VIP del grupo 500 requiere comprobación final por el hallazgo previo.

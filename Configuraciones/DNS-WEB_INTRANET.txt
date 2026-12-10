@@ -1,0 +1,3 @@
+DNS-WEB_INTRANET — Servidor
+
+Dirección prevista 50.79.74.131/25, gateway 50.79.74.129, DNS 50.79.74.131. El servidor proporciona la referencia DNS para los pools. Verificar ping y resolución de nombres según los registros configurados. Registros y estado HTTP finales no verificados.

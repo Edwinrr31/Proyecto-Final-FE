@@ -1,0 +1,5 @@
+WLC — Controlador inalámbrico
+
+El procedimiento consiste en integrar los AP, crear perfiles WLAN Corporativos, Biblioteca y Campus con WPA2-Personal, asociar las WLAN a la red correspondiente y distribuirlas por grupos de AP. Biblioteca anuncia Corporativos y Biblioteca; Lobby anuncia Campus y Corporativos. Credenciales omitidas.
+
+Para el diagnóstico, verificar AP registrados, WLAN habilitadas, seguridad coincidente y asociación de clientes. La parte 3 muestra el proceso y las dificultades de conexión. Consultar el PKA para parámetros finales exactos.

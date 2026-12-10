@@ -1,0 +1,6 @@
+SW4 — Acceso inalámbrico
+
+Gi0/1 conecta con SWM1; Gi0/2 es el trunk previsto hacia WLC. Fa0/2 conecta AP-BIBLIOTECA y Fa0/3 AP-LOBBY, en VLAN 6 según el diseño. La función es transportar tráfico de administración y clientes inalámbricos hacia la distribución.
+
+Verificar show interfaces trunk, show vlan brief y conectividad DHCP de AP. No aplicar port-security de puertos finales indiscriminadamente a trunks.
+Referencia de diseño, no exportación final.

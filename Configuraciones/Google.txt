@@ -1,0 +1,3 @@
+Google — Servidor externo simulado
+
+Dirección prevista 8.8.8.8/24, gateway 8.8.8.1. Se utiliza como destino para probar el enrutamiento hacia el ISP simulado. Comprobar ping desde segmentos internos. No representa una conexión real a Internet.

@@ -1,0 +1,7 @@
+R3-DHCP — Núcleo de enrutamiento y DHCP
+
+Enlaces de diseño: SWM1 50.79.75.97/30; R1 50.79.75.101/30; R2 50.79.75.105/30; ISP 209.165.200.225/29. Ruta predeterminada vía 209.165.200.226. Rutas empresariales vía 50.79.75.98 y académicas vía 50.79.75.106, con respaldo vía 50.79.75.102.
+
+Pools (red, gateway): servidores 50.79.74.128/25 .129; empleados 50.79.74.0/25 .1; finanzas 50.79.75.0/27 .1; TI 50.79.75.64/27 .65; WiFi 50.79.72.0/23 .1; docentes 50.79.64.0/21 .1; académicos 50.79.75.32/27 .33; administración 50.79.75.112/28 .113. DNS 50.79.74.131. Excluir gateways y direcciones reservadas.
+
+Verificar show ip dhcp binding, show ip dhcp pool y show ip route. Más detalles en Documentacion/02-Enrutamiento-DHCP.md. Referencia de diseño.

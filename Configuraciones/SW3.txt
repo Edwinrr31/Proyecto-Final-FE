@@ -1,0 +1,6 @@
+SW3 — Acceso empresarial
+
+Distribución prevista: Fa0/1-3 VLAN 2 (servidores), Fa0/4-8 VLAN 3 (empleados), Fa0/9-11 VLAN 4 (finanzas), Fa0/12-13 VLAN 5 (TI), Fa0/14-18 VLAN 6 (WiFi). Gi0/1-2 integran Po2 hacia SWM1 mediante LACP, trunk nativa 7.
+
+En puertos de usuario, el mandato solicita port-security máximo 2 MAC y violation shutdown. Verificar VLAN, trunk, EtherChannel y seguridad de puertos.
+Referencia de diseño, no exportación final.
