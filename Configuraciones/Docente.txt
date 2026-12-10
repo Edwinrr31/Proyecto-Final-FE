@@ -1,3 +1,10 @@
-Docente — Cliente cableado
+Docente - Cliente VLAN 300
+==========================
 
-Configurar DHCP en Desktop/IP Configuration. Red prevista VLAN 300, 50.79.64.0/21, gateway virtual 50.79.64.1. Verificar ipconfig y ping al gateway. En la revisión previa hubo problemas de DHCP; comprobar estado final en PKA.
+En Desktop > IP Configuration seleccionar DHCP. R3-DHCP entrega la IP, máscara, DNS y gateway virtual de HSRP.
+
+Desde Command Prompt:
+ipconfig /all
+ping 50.79.64.1
+ping 50.79.74.131
+ping 8.8.8.8

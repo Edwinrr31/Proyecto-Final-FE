@@ -1,5 +1,17 @@
-WLC — Controlador inalámbrico
+WLC - Configuración inalámbrica
+================================
 
-El procedimiento consiste en integrar los AP, crear perfiles WLAN Corporativos, Biblioteca y Campus con WPA2-Personal, asociar las WLAN a la red correspondiente y distribuirlas por grupos de AP. Biblioteca anuncia Corporativos y Biblioteca; Lobby anuncia Campus y Corporativos. Credenciales omitidas.
+1. Acceso al controlador
+Desde el navegador de un equipo con conectividad al WLC, entrar a su interfaz de administración e iniciar sesión con el usuario del laboratorio.
 
-Para el diagnóstico, verificar AP registrados, WLAN habilitadas, seguridad coincidente y asociación de clientes. La parte 3 muestra el proceso y las dificultades de conexión. Consultar el PKA para parámetros finales exactos.
+2. Creación de WLAN
+En WLANs, crear y habilitar los perfiles Corporativos, Biblioteca y Campus. En cada perfil, configurar SSID, interfaz de red y seguridad WPA2-Personal con la clave del ejercicio. La red inalámbrica corresponde a VLAN 6 (50.79.72.0/23).
+
+3. Grupos de AP
+- AP-BIBLIOTECA: Corporativos y Biblioteca.
+- AP-LOBBY: Corporativos y Campus.
+
+4. Pruebas
+Revisar los AP registrados, guardar la configuración y conectar las laptops desde Desktop > PC Wireless. Comprobar la dirección DHCP y hacer ping al gateway 50.79.72.1.
+
+El controlador se configura desde la interfaz gráfica, no con los mismos comandos IOS de los routers.

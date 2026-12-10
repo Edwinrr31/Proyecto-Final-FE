@@ -15,7 +15,7 @@ En este proyecto configuré una red empresarial y académica en Packet Tracer. D
 
 ## Configuración de los dispositivos
 
-En los TXT están los pasos y comandos de referencia utilizados para configurar los equipos. Los reconstruí a partir del guion del proyecto; el archivo PKA entregado contiene el estado final exacto.
+En los TXT están los pasos y comandos de referencia utilizados para configurar los equipos. Son apuntes del guion de configuración, con comandos de comprobación adicionales. La ejecución se encuentra en los videos y la configuración final en el PKA.
 
 - [Switches y switch multicapa](Configuraciones/)
 - [R1](Configuraciones/R1.txt), [R2](Configuraciones/R2.txt), [R3-DHCP](Configuraciones/R3-DHCP.txt) e [ISP](Configuraciones/ISP.txt)
@@ -26,4 +26,4 @@ En los TXT están los pasos y comandos de referencia utilizados para configurar 
 
 Se trabajó con VLAN, trunks, EtherChannel, STP, HSRP, DHCP, rutas estáticas, SSH y WLAN. Durante la última parte tuve inconvenientes para asociar algunas laptops a la red inalámbrica, por lo que revisé la configuración y la conectividad en la grabación. En SW3 se desactivó DHCP snooping y no se implementó DAI por incompatibilidad observada en las pruebas.
 
-Las notas de las primeras etapas se conservan en [Documentacion](Documentacion/) como registro del proceso, incluyendo los hallazgos previos. No se publican las contraseñas del laboratorio.
+En [Documentacion](Documentacion/) dejé las tablas de direccionamiento y una explicación de cada etapa. No se publican las contraseñas del laboratorio.

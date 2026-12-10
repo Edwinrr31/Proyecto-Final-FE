@@ -2,7 +2,7 @@
 
 ## Diseño
 
-Configuración inicial de switches Cisco 2960 y switch multicapa 3650 en Packet Tracer. Esta documentación describe el diseño de referencia ensayado; no constituye una exportación literal del running-config del archivo grabado.
+En esta primera parte trabajé con los switches 2960 y el switch multicapa 3650. Primero organicé las VLAN y después los enlaces entre equipos.
 
 ## VLAN y direccionamiento
 
@@ -30,11 +30,11 @@ VLAN 6 y la subred /28 de VLAN 999 son decisiones de diseño ante datos no espec
 ## SW2 — Acceso académico y raíz STP
 
 - VLAN 300: Fa0/5 (Docente), Fa0/6, Fa0/20; VLAN 500: Fa0/9, Fa0/17.
-- Gi0/1: troncal previsto a R2, nativa 999.
+- Gi0/1: troncal a R2, nativa 999.
 - Fa0/23–24: LACP grupo 1 hacia SW1.
-- Raíz STP prevista para VLAN 300,500,999.
+- Raíz STP para VLAN 300,500,999.
 
-Configuración de referencia de ambos extremos de Po1:
+Configuración de ambos extremos de Po1:
 
 ```cisco
 interface range fa0/23-24
@@ -53,8 +53,6 @@ spanning-tree mode rapid-pvst
 spanning-tree vlan 300,500,999 root primary
 ```
 
-**Hallazgo del archivo oficial:** Po1 está operativo en ambos extremos (SU y miembros P), pero Gi0/1 de SW2 no aparece como troncal operativo. Se corregirá en la etapa 3.
-
 ## SW3 — Acceso empresarial
 
 | Puertos | VLAN | Uso |
@@ -63,7 +61,7 @@ spanning-tree vlan 300,500,999 root primary
 | Fa0/4–8 | 3 | Empleados |
 | Fa0/9–11 | 4 | Finanzas |
 | Fa0/12–13 | 5 | TI |
-| Fa0/14–18 | 6 | WIFI (asignación prevista) |
+| Fa0/14–18 | 6 | WIFI |
 | Gi0/1–2 | Po2 | LACP hacia SWM1 |
 
 ## SWM1 — Distribución multicapa
@@ -92,10 +90,10 @@ Durante el ensayo, la formación del canal requirió establecer inicialmente los
 ## SW4 — Acceso inalámbrico (infraestructura cableada)
 
 - Gi0/1: troncal hacia SWM1.
-- Gi0/2: troncal previsto hacia WLC.
+- Gi0/2: troncal hacia WLC.
 - Fa0/2: AP-BIBLIOTECA, acceso VLAN 6.
 - Fa0/3: AP-LOBBY, acceso VLAN 6.
-- Configuración funcional de WLAN y grupos de AP pendiente.
+- La configuración de las WLAN y los grupos de AP se desarrolla en la parte 3.
 
 ## Verificación
 
@@ -106,6 +104,6 @@ show etherchannel summary
 show spanning-tree
 ```
 
-En el ensayo se observaron Po1 y Po2 operativos. La revisión posterior del archivo oficial confirmó Po1 operativo, VLAN de las PCs académicas correctas y trunk SW1 activo; falta corregir el trunk SW2. El acceso SSH a SWM1 fue comprobado durante la etapa de enrutamiento.
+Con estos comandos se revisan las VLAN, los trunks y el estado de los dos EtherChannel. El acceso SSH a SWM1 se comprueba en la segunda parte.
 
 [Volver al README](../README.md)

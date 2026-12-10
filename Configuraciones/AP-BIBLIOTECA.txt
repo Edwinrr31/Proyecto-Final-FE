@@ -1,3 +1,8 @@
 AP-BIBLIOTECA
+==========================
 
-Conexión prevista a SW4 Fa0/2 en VLAN 6. Obtiene dirección mediante DHCP y se registra en el WLC. Debe anunciar Corporativos y Biblioteca mediante su grupo de AP. Verificar dirección, registro en el controlador y SSID visibles. Parámetros finales en el PKA.
+1. Conectar el AP al puerto Fa0/2 de SW4 (VLAN 6).
+2. Seleccionar DHCP para obtener su dirección.
+3. Asociarlo al WLC y revisar su registro.
+4. Asignar el grupo correspondiente con los SSID Corporativos y Biblioteca.
+5. Comprobar desde una laptop los SSID y la autenticación WPA2.
