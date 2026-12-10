@@ -1,5 +1,25 @@
-ISP — Salida simulada
+ISP - Salida a red externa simulada
+=======================================================
 
-Enlace hacia R3: 209.165.200.226/29. Segmento externo simulado: 8.8.8.1/24, servidor 8.8.8.8. Ruta de retorno prevista: ip route 50.79.64.0 255.255.240.0 209.165.200.225.
+Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
 
-Comprobar show ip route y ping desde las redes internas. Direcciones utilizadas únicamente en el laboratorio.
+enable
+configure terminal
+hostname ISP
+interface gi0/0/0
+ ip address 209.165.200.226 255.255.255.248
+ no shutdown
+exit
+interface gi0/0
+ ip address 8.8.8.1 255.255.255.0
+ no shutdown
+exit
+ip route 50.79.64.0 255.255.240.0 209.165.200.225
+
+end
+copy running-config startup-config
+
+show ip route
+ping 209.165.200.225
+
+El servidor externo permite probar la ruta de salida y retorno. Es una simulación.

@@ -1,6 +1,99 @@
-SW3 — Acceso empresarial
+SW3 - Acceso empresarial
+=======================================================
 
-Distribución prevista: Fa0/1-3 VLAN 2 (servidores), Fa0/4-8 VLAN 3 (empleados), Fa0/9-11 VLAN 4 (finanzas), Fa0/12-13 VLAN 5 (TI), Fa0/14-18 VLAN 6 (WiFi). Gi0/1-2 integran Po2 hacia SWM1 mediante LACP, trunk nativa 7.
+Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
 
-En puertos de usuario, el mandato solicita port-security máximo 2 MAC y violation shutdown. Verificar VLAN, trunk, EtherChannel y seguridad de puertos.
-Referencia de diseño, no exportación final.
+enable
+configure terminal
+hostname SW3
+vlan 2
+ name Servidores
+exit
+vlan 3
+ name Empleados
+exit
+vlan 4
+ name Finanzas
+exit
+vlan 5
+ name TI
+exit
+vlan 6
+ name WIFI
+exit
+vlan 7
+ name Nativa
+exit
+
+1. Puertos de acceso y seguridad (guion de referencia)
+
+interface range fa0/1-3
+ switchport mode access
+ switchport access vlan 2
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+
+interface range fa0/4-8
+ switchport mode access
+ switchport access vlan 3
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+
+interface range fa0/9-11
+ switchport mode access
+ switchport access vlan 4
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+
+interface range fa0/12-13
+ switchport mode access
+ switchport access vlan 5
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+
+interface range fa0/14-18
+ switchport mode access
+ switchport access vlan 6
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+
+2. Agregación hacia SWM1
+
+interface range gi0/1-2
+ channel-group 2 mode active
+exit
+interface port-channel 2
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2,3,4,5,6,7
+exit
+
+end
+copy running-config startup-config
+
+show vlan brief
+show interfaces trunk
+show etherchannel summary
+show port-security
+
+Nota: DHCP snooping desactivado y DAI no implementado en SW3 por incompatibilidad observada durante las pruebas. No se presentan esos controles como activos.

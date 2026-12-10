@@ -1,5 +1,63 @@
-R2 — Router activo HSRP
+R2 - Router-on-a-stick y HSRP activo
+=======================================================
 
-Enlace hacia R3: 50.79.75.106/30. Subinterfaces previstas sobre Gi0/1: VLAN 300 50.79.64.3/21, VLAN 500 50.79.75.35/27, VLAN 999 nativa 50.79.75.115/28. HSRP v2 con VIP 50.79.64.1, 50.79.75.33 y 50.79.75.113; prioridad 110 y preempt. Helper y ruta por defecto hacia 50.79.75.105.
+Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
 
-Verificar interfaz física habilitada, subinterfaz nativa, show standby brief y conectividad. Referencia de diseño; revisar correcciones finales en el PKA.
+enable
+configure terminal
+hostname R2
+
+1. Enlace hacia R3
+
+interface gi0/1/0
+ ip address 50.79.75.106 255.255.255.252
+ no shutdown
+exit
+
+2. Subinterfaces, DHCP relay y HSRP
+
+interface gi0/1
+ no shutdown
+exit
+interface gi0/1.300
+ encapsulation dot1q 300
+ ip address 50.79.64.3 255.255.248.0
+ ip helper-address 50.79.75.105
+ standby version 2
+ standby 300 ip 50.79.64.1
+ standby 300 priority 110
+ standby 300 preempt
+exit
+
+interface gi0/1.500
+ encapsulation dot1q 500
+ ip address 50.79.75.35 255.255.255.224
+ ip helper-address 50.79.75.105
+ standby version 2
+ standby 500 ip 50.79.75.33
+ standby 500 priority 110
+ standby 500 preempt
+exit
+
+interface gi0/1.999
+ encapsulation dot1q 999 native
+ ip address 50.79.75.115 255.255.255.240
+ ip helper-address 50.79.75.105
+ standby version 2
+ standby 999 ip 50.79.75.113
+ standby 999 priority 110
+ standby 999 preempt
+exit
+
+3. Ruta predeterminada
+
+ip route 0.0.0.0 0.0.0.0 50.79.75.105
+
+end
+copy running-config startup-config
+
+show standby brief
+show ip interface brief
+show ip route
+
+La prioridad de R2 es mayor para que asuma el rol activo. Los valores incluyen las correcciones previstas tras la segunda grabación; verificar contra el PKA.

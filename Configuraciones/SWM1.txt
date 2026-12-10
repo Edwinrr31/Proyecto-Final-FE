@@ -1,6 +1,96 @@
-SWM1 — Distribución multicapa
+SWM1 - Switch multicapa
+=======================================================
 
-Se habilita ip routing y se definen SVI: VLAN 2 50.79.74.129/25; VLAN 3 50.79.74.1/25; VLAN 4 50.79.75.1/27; VLAN 5 50.79.75.65/27; VLAN 6 50.79.72.1/23. DHCP relay hacia 50.79.75.97. Gi1/1/1: 50.79.75.98/30 hacia R3; ruta por defecto vía 50.79.75.97. Gi1/0/22-23: Po2 LACP a SW3; Gi1/0/24: trunk a SW4, nativa 7. Administración mediante SSH v2 y autenticación local (credenciales omitidas).
+Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
 
-Verificar show ip interface brief, show ip route, show etherchannel summary y show ip ssh.
-Referencia de diseño, no exportación final.
+enable
+configure terminal
+hostname SWM1
+ip routing
+vlan 2
+ name Servidores
+exit
+vlan 3
+ name Empleados
+exit
+vlan 4
+ name Finanzas
+exit
+vlan 5
+ name TI
+exit
+vlan 6
+ name WIFI
+exit
+vlan 7
+ name Nativa
+exit
+
+1. Gateways y DHCP relay
+
+interface vlan 2
+ ip address 50.79.74.129 255.255.255.128
+ ip helper-address 50.79.75.97
+ no shutdown
+exit
+interface vlan 3
+ ip address 50.79.74.1 255.255.255.128
+ ip helper-address 50.79.75.97
+ no shutdown
+exit
+interface vlan 4
+ ip address 50.79.75.1 255.255.255.224
+ ip helper-address 50.79.75.97
+ no shutdown
+exit
+interface vlan 5
+ ip address 50.79.75.65 255.255.255.224
+ ip helper-address 50.79.75.97
+ no shutdown
+exit
+interface vlan 6
+ ip address 50.79.72.1 255.255.254.0
+ ip helper-address 50.79.75.97
+ no shutdown
+exit
+
+2. EtherChannel y enlaces de distribución
+
+interface range gi1/0/22-23
+ channel-group 2 mode active
+exit
+interface port-channel 2
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2,3,4,5,6,7
+exit
+interface gi1/0/24
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2,3,4,5,6,7
+exit
+interface gi1/1/1
+ no switchport
+ ip address 50.79.75.98 255.255.255.252
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 50.79.75.97
+
+3. Administración SSH (secretos omitidos)
+
+ip domain-name itla.local
+! Crear los usuarios locales requeridos con secret.
+crypto key generate rsa
+ip ssh version 2
+line vty 0 4
+ login local
+ transport input ssh
+exit
+
+end
+copy running-config startup-config
+
+show ip interface brief
+show ip route
+show etherchannel summary
+show ip ssh

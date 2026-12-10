@@ -1,6 +1,68 @@
-SW1 — Acceso académico
+SW1 - Conmutación académica
+=======================================================
 
-Configuré el acceso de las redes académicas mediante VLAN 300 y 500. El diseño asigna Fa0/6 y Fa0/20 a VLAN 300, Fa0/9 y Fa0/17 a VLAN 500. Gi0/1 enlaza con R1 mediante trunk con nativa 999. Fa0/23-24 forman LACP grupo 1 hacia SW2.
+Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
 
-Comprobaciones: show vlan brief; show interfaces trunk; show etherchannel summary; show spanning-tree.
-Referencia de diseño, no exportación final.
+1. VLAN y puertos de acceso
+
+Los equipos académicos se separan de docentes y estudiantes. Los comandos de seguridad de acceso son de referencia según el mandato.
+
+enable
+configure terminal
+hostname SW1
+spanning-tree mode rapid-pvst
+vlan 300
+ name Docentes_Estudiantes
+exit
+vlan 500
+ name Academicos
+exit
+vlan 999
+ name Admin_Nativa
+exit
+interface range fa0/6, fa0/20
+ switchport mode access
+ switchport access vlan 300
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+interface range fa0/9, fa0/17
+ switchport mode access
+ switchport access vlan 500
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+
+2. Trunk al router y EtherChannel
+
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+exit
+interface range fa0/23-24
+ channel-group 1 mode active
+exit
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+exit
+
+
+end
+copy running-config startup-config
+
+3. Verificación
+
+show vlan brief
+show interfaces trunk
+show etherchannel summary
+show spanning-tree
+show port-security

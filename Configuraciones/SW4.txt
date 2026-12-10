@@ -1,6 +1,56 @@
-SW4 — Acceso inalámbrico
+SW4 - Acceso inalámbrico
+=======================================================
 
-Gi0/1 conecta con SWM1; Gi0/2 es el trunk previsto hacia WLC. Fa0/2 conecta AP-BIBLIOTECA y Fa0/3 AP-LOBBY, en VLAN 6 según el diseño. La función es transportar tráfico de administración y clientes inalámbricos hacia la distribución.
+Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
 
-Verificar show interfaces trunk, show vlan brief y conectividad DHCP de AP. No aplicar port-security de puertos finales indiscriminadamente a trunks.
-Referencia de diseño, no exportación final.
+enable
+configure terminal
+hostname SW4
+vlan 2
+ name Servidores
+exit
+vlan 3
+ name Empleados
+exit
+vlan 4
+ name Finanzas
+exit
+vlan 5
+ name TI
+exit
+vlan 6
+ name WIFI
+exit
+vlan 7
+ name Nativa
+exit
+
+1. Enlaces de distribución y controlador
+
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2,3,4,5,6,7
+exit
+interface gi0/2
+ switchport mode trunk
+ switchport trunk native vlan 7
+ switchport trunk allowed vlan 2,3,4,5,6,7
+exit
+
+2. Puertos de AP
+
+interface range fa0/2-3
+ switchport mode access
+ switchport access vlan 6
+ spanning-tree portfast
+exit
+
+end
+copy running-config startup-config
+
+show vlan brief
+show interfaces trunk
+show interfaces status
+
+Fa0/2: AP-BIBLIOTECA. Fa0/3: AP-LOBBY. Verificar parámetros finales del enlace WLC en el PKA.

@@ -1,6 +1,80 @@
-SW2 — Acceso académico y raíz STP
+SW2 - Conmutación académica
+=======================================================
 
-El objetivo es mantener SW2 como raíz para VLAN 300,500,999. Fa0/5,6,20 corresponden a VLAN 300 y Fa0/9,17 a VLAN 500. Gi0/1 debe operar como trunk hacia R2, nativa 999. Fa0/23-24 integran Po1 mediante LACP.
+Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
 
-Comandos de referencia: spanning-tree vlan 300,500,999 root primary; show interfaces trunk; show etherchannel summary.
-En la revisión previa se detectó un problema en Gi0/1; contrastar su estado final con el PKA.
+1. VLAN y puertos de acceso
+
+Los equipos académicos se separan de docentes y estudiantes. Los comandos de seguridad de acceso son de referencia según el mandato.
+
+enable
+configure terminal
+hostname SW2
+spanning-tree mode rapid-pvst
+vlan 300
+ name Docentes_Estudiantes
+exit
+vlan 500
+ name Academicos
+exit
+vlan 999
+ name Admin_Nativa
+exit
+interface range fa0/6, fa0/20
+ switchport mode access
+ switchport access vlan 300
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+interface range fa0/5
+ switchport mode access
+ switchport access vlan 300
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+interface range fa0/9, fa0/17
+ switchport mode access
+ switchport access vlan 500
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security violation shutdown
+exit
+
+2. Trunk al router y EtherChannel
+
+interface gi0/1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+exit
+interface range fa0/23-24
+ channel-group 1 mode active
+exit
+interface port-channel 1
+ switchport mode trunk
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 300,500,999
+exit
+spanning-tree vlan 300,500,999 root primary
+
+
+end
+copy running-config startup-config
+
+3. Verificación
+
+show vlan brief
+show interfaces trunk
+show etherchannel summary
+show spanning-tree
+show port-security
+
+Nota: durante la revisión previa Gi0/1 no operaba como trunk; comprobar la corrección en el PKA final.
