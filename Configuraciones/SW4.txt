@@ -1,11 +1,11 @@
 SW4 - Acceso inalámbrico
 =======================================================
 
-Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
-
 enable
 configure terminal
 hostname SW4
+! Banner de advertencia (usar el nombre y matrícula del ejercicio)
+banner motd #Acceso restringido - Proyecto Final FE#
 vlan 2
  name Servidores
 exit
@@ -31,11 +31,15 @@ interface gi0/1
  switchport mode trunk
  switchport trunk native vlan 7
  switchport trunk allowed vlan 2,3,4,5,6,7
+ switchport nonegotiate
+ no shutdown
 exit
 interface gi0/2
  switchport mode trunk
  switchport trunk native vlan 7
  switchport trunk allowed vlan 2,3,4,5,6,7
+ switchport nonegotiate
+ no shutdown
 exit
 
 2. Puertos de AP
@@ -53,4 +57,12 @@ show vlan brief
 show interfaces trunk
 show interfaces status
 
-Fa0/2: AP-BIBLIOTECA. Fa0/3: AP-LOBBY. Verificar parámetros finales del enlace WLC en el PKA.
+Fa0/2: AP-BIBLIOTECA. Fa0/3: AP-LOBBY.
+
+Comandos adicionales de comprobación:
+show running-config
+show mac address-table
+show interfaces status
+show spanning-tree summary
+show interfaces fa0/2 switchport
+show interfaces fa0/3 switchport

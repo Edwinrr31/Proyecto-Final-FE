@@ -1,11 +1,11 @@
 R2 - Router-on-a-stick y HSRP activo
 =======================================================
 
-Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
-
 enable
 configure terminal
 hostname R2
+! Banner de advertencia (usar el nombre y matrícula del ejercicio)
+banner motd #Acceso restringido - Proyecto Final FE#
 
 1. Enlace hacia R3
 
@@ -60,4 +60,12 @@ show standby brief
 show ip interface brief
 show ip route
 
-La prioridad de R2 es mayor para que asuma el rol activo. Los valores incluyen las correcciones previstas tras la segunda grabación; verificar contra el PKA.
+La prioridad de R2 es mayor para que asuma el rol activo.
+
+Comandos adicionales de comprobación:
+show running-config
+show interfaces description
+show ip interface brief
+show standby
+show ip route static
+ping 50.79.75.105

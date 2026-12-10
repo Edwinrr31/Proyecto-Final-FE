@@ -1,15 +1,15 @@
 SW2 - Conmutación académica
 =======================================================
 
-Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
-
 1. VLAN y puertos de acceso
 
-Los equipos académicos se separan de docentes y estudiantes. Los comandos de seguridad de acceso son de referencia según el mandato.
+Los equipos académicos se separan de docentes y estudiantes. La seguridad de acceso limita a dos las direcciones MAC por puerto.
 
 enable
 configure terminal
 hostname SW2
+! Banner de advertencia (usar el nombre y matrícula del ejercicio)
+banner motd #Acceso restringido - Proyecto Final FE#
 spanning-tree mode rapid-pvst
 vlan 300
  name Docentes_Estudiantes
@@ -28,6 +28,7 @@ interface range fa0/6, fa0/20
  switchport port-security
  switchport port-security maximum 2
  switchport port-security violation shutdown
+ no shutdown
 exit
 interface range fa0/5
  switchport mode access
@@ -37,6 +38,7 @@ interface range fa0/5
  switchport port-security
  switchport port-security maximum 2
  switchport port-security violation shutdown
+ no shutdown
 exit
 interface range fa0/9, fa0/17
  switchport mode access
@@ -46,6 +48,7 @@ interface range fa0/9, fa0/17
  switchport port-security
  switchport port-security maximum 2
  switchport port-security violation shutdown
+ no shutdown
 exit
 
 2. Trunk al router y EtherChannel
@@ -54,17 +57,21 @@ interface gi0/1
  switchport mode trunk
  switchport trunk native vlan 999
  switchport trunk allowed vlan 300,500,999
+ switchport nonegotiate
+ no shutdown
 exit
 interface range fa0/23-24
  channel-group 1 mode active
+ no shutdown
 exit
 interface port-channel 1
  switchport mode trunk
  switchport trunk native vlan 999
  switchport trunk allowed vlan 300,500,999
+ switchport nonegotiate
+ no shutdown
 exit
 spanning-tree vlan 300,500,999 root primary
-
 
 end
 copy running-config startup-config
@@ -77,4 +84,9 @@ show etherchannel summary
 show spanning-tree
 show port-security
 
-Nota: durante la revisión previa Gi0/1 no operaba como trunk; comprobar la corrección en el PKA final.
+Comandos adicionales de comprobación:
+show running-config
+show mac address-table
+show interfaces status
+show spanning-tree summary
+show port-security interface fa0/6

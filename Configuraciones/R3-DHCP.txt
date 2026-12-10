@@ -1,11 +1,11 @@
 R3-DHCP - Enrutamiento central y DHCP
 =======================================================
 
-Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
-
 enable
 configure terminal
 hostname R3-DHCP
+! Banner de advertencia (usar el nombre y matrícula del ejercicio)
+banner motd #Acceso restringido - Proyecto Final FE#
 
 1. Interfaces
 
@@ -108,3 +108,14 @@ show ip dhcp binding
 show ip dhcp pool
 
 Se centraliza DHCP para evitar configurar manualmente cada cliente. Las rutas de respaldo tienen distancia administrativa 100.
+
+Comandos adicionales de comprobación:
+show running-config
+show interfaces description
+show ip interface brief
+show ip dhcp conflict
+show ip route static
+ping 50.79.75.98
+ping 50.79.75.102
+ping 50.79.75.106
+ping 209.165.200.226

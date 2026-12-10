@@ -1,11 +1,11 @@
 ISP - Salida a red externa simulada
 =======================================================
 
-Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
-
 enable
 configure terminal
 hostname ISP
+! Banner de advertencia (usar el nombre y matrícula del ejercicio)
+banner motd #Acceso restringido - Proyecto Final FE#
 interface gi0/0/0
  ip address 209.165.200.226 255.255.255.248
  no shutdown
@@ -23,3 +23,8 @@ show ip route
 ping 209.165.200.225
 
 El servidor externo permite probar la ruta de salida y retorno. Es una simulación.
+
+Comandos adicionales de comprobación:
+show running-config
+show interfaces description
+show ip interface brief

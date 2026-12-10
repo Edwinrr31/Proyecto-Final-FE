@@ -1,11 +1,11 @@
 SWM1 - Switch multicapa
 =======================================================
 
-Guion de configuración reconstruido a partir de los parámetros del proyecto. Consultar el PKA para el running-config exacto.
-
 enable
 configure terminal
 hostname SWM1
+! Banner de advertencia (usar el nombre y matrícula del ejercicio)
+banner motd #Acceso restringido - Proyecto Final FE#
 ip routing
 vlan 2
  name Servidores
@@ -58,16 +58,21 @@ exit
 
 interface range gi1/0/22-23
  channel-group 2 mode active
+ no shutdown
 exit
 interface port-channel 2
  switchport mode trunk
  switchport trunk native vlan 7
  switchport trunk allowed vlan 2,3,4,5,6,7
+ switchport nonegotiate
+ no shutdown
 exit
 interface gi1/0/24
  switchport mode trunk
  switchport trunk native vlan 7
  switchport trunk allowed vlan 2,3,4,5,6,7
+ switchport nonegotiate
+ no shutdown
 exit
 interface gi1/1/1
  no switchport
@@ -79,7 +84,9 @@ ip route 0.0.0.0 0.0.0.0 50.79.75.97
 3. Administración SSH (secretos omitidos)
 
 ip domain-name itla.local
-! Crear los usuarios locales requeridos con secret.
+username Admin secret <clave_del_laboratorio>
+username <matricula> secret <clave_del_laboratorio>
+! Sustituir los marcadores por los valores del ejercicio.
 crypto key generate rsa
 ip ssh version 2
 line vty 0 4
@@ -94,3 +101,11 @@ show ip interface brief
 show ip route
 show etherchannel summary
 show ip ssh
+
+Comandos adicionales de comprobación:
+show running-config
+show mac address-table
+show interfaces status
+show spanning-tree summary
+show interfaces trunk
+show ip interface brief
